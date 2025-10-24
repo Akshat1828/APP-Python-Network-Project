@@ -1,9 +1,9 @@
 # PowerShell script to create server file structure
-# Run this script to set up the server_files directory
+# Run this script from the server directory to set up the server_files directory
 
 Write-Host "Creating server file structure..." -ForegroundColor Green
 
-# Create main directory
+# Create main directory in the server folder
 New-Item -ItemType Directory -Force -Path "server_files" | Out-Null
 
 # Create subject directories

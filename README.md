@@ -21,13 +21,23 @@ This project consists of:
 
 ```
 APP Python Network Project/
-├── server.py           # Multi-processing server
-├── client_gui.py       # GUI client application
-├── server_files/       # Server's file database (create this)
-│   └── [subject_code]/ # Folders for each subject
-│       └── *.pdf       # PDF files
-├── client_downloads/   # Downloaded files (created automatically)
-└── README.md          # This file
+├── server/                 # Server-side files
+│   ├── server.py          # Multi-processing server
+│   ├── setup_server_files.ps1  # Server setup script
+│   ├── SERVER_SETUP_INSTRUCTIONS.md  # Server setup guide
+│   └── server_files/      # File database (created by setup script)
+│       ├── 21CSC210J/
+│       ├── 21CSC202J/
+│       ├── 21CSC203P/
+│       ├── 21CSC201T/
+│       ├── 21MAB210T/
+│       ├── 21DSC210P/
+│       └── 21LEM201T/
+├── client/                # Client-side files
+│   ├── client_gui.py      # GUI client application
+│   └── client_downloads/  # Downloaded files (created automatically)
+├── Guidelines.md          # Project specifications
+└── README.md             # This file
 ```
 
 ## Setup Instructions
@@ -37,36 +47,28 @@ APP Python Network Project/
 Create the following directory structure with sample PDF files:
 
 ```
-server_files/
-├── CS101/
+server/server_files/
+├── 21CSC210J/
 │   ├── syllabus.pdf
 │   ├── notes_unit1.pdf
-│   ├── notes_unit2.pdf
-│   ├── notes_unit3.pdf
-│   ├── notes_unit4.pdf
-│   └── notes_unit5.pdf
-├── MATH201/
-│   ├── syllabus.pdf
-│   └── notes_unit1.pdf
-└── PHY301/
-    ├── syllabus.pdf
-    └── notes_unit1.pdf
+│   └── ... (unit2-5)
+├── 21CSC202J/
+├── 21CSC203P/
+├── 21CSC201T/
+├── 21MAB210T/
+├── 21DSC210P/
+└── 21LEM201T/
 ```
 
 **Quick Setup Command (PowerShell):**
 ```powershell
-# Create server_files directory structure
-mkdir server_files\CS101
-mkdir server_files\MATH201
-mkdir server_files\PHY301
-
-# You'll need to add actual PDF files to these directories
-# For testing, you can create dummy PDF files or copy existing PDFs
+cd server
+.\setup_server_files.ps1
 ```
 
 ### 2. Configure the Client
 
-Edit `client_gui.py` and change the `HOST` variable to your server's IP address:
+Edit `client/client_gui.py` and change the `HOST` variable to your server's IP address:
 
 ```python
 HOST = '192.168.1.5'  # Change this to your server's IP
@@ -92,14 +94,14 @@ No additional packages needed! All modules are part of Python's standard library
 Open a terminal/PowerShell window and run:
 
 ```powershell
-cd "e:\Programs\APP Python Network Project"
+cd "path\to\APP Python Network Project\server"
 python server.py
 ```
 
 You should see:
 ```
 Server is listening on 0.0.0.0:65432...
-Serving files from: e:\Programs\APP Python Network Project\server_files
+Serving files from: [path]\server\server_files
 Waiting for connections...
 ```
 
@@ -108,7 +110,7 @@ Waiting for connections...
 Open another terminal/PowerShell window and run:
 
 ```powershell
-cd "e:\Programs\APP Python Network Project"
+cd "path\to\APP Python Network Project\client"
 python client_gui.py
 ```
 
@@ -120,10 +122,10 @@ A GUI window will appear with:
 
 ### Step 3: Download Files
 
-1. Enter a subject code (e.g., `CS101`)
+1. Enter a subject code (e.g., `21CSC210J`)
 2. Select a document type from the dropdown (e.g., `unit1`)
 3. Click "Download File"
-4. The file will be downloaded to the `client_downloads` folder
+4. The file will be downloaded to the `client/client_downloads` folder
 
 ## Protocol Details
 
