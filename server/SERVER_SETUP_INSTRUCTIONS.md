@@ -21,11 +21,13 @@ Follow these steps **in order** to get your server working.
 **OR use the terminal:**
 ```powershell
 git clone [YOUR-GIT-REPO-URL]
-cd "APP Python Network Project"
-code .
+cd "APP Python Network Project\server"
+code ..
 ```
 
 **✅ This will download all the project files to your computer**
+
+**IMPORTANT:** Make sure to navigate to the `server` folder after cloning!
 
 ---
 
@@ -40,26 +42,49 @@ code .
 
 ---
 
-### STEP 3: Verify You're in the Project Folder
+### STEP 3: Navigate to Server Folder
 
-**Type this command to check:**
+**Type this command:**
+```powershell
+cd server
+```
+
+**Then verify you're in the server folder:**
 ```powershell
 pwd
 ```
 
-**You should see:** The path to wherever you cloned the project
+**You should see:** The path ending with `\server`
 ```
 Path
 ----
-C:\Users\YourName\Documents\APP Python Network Project
+C:\Users\YourName\Documents\APP Python Network Project\server
 ```
 (Your path will be different - that's OK!)
 
-**✅ You're in the right place!** If you see your project folder path, continue to Step 4.
+**✅ You're in the right place!** If you see the `\server` at the end, continue to Step 4.
 
 ---
 
-### STEP 4: Create Folders for PDF Files
+### STEP 4: Verify You're in the Server Folder
+
+### STEP 4: Verify You're in the Server Folder
+
+**Type this command to check what files are here:**
+```powershell
+dir
+```
+
+**You should see:**
+- server.py
+- setup_server_files.ps1
+- SERVER_SETUP_INSTRUCTIONS.md
+
+**✅ Perfect!** If you see these files, continue to Step 5.
+
+---
+
+### STEP 5: Create Folders for PDF Files
 
 **Type this command and press Enter:**
 ```powershell
@@ -93,7 +118,7 @@ Each folder will have 6 PDF files:
 
 ---
 
-### STEP 5: Verify the Folders Were Created
+### STEP 6: Verify the Folders Were Created
 
 **Type this command to check:**
 ```powershell
@@ -102,11 +127,11 @@ dir server_files\21CSC210J
 
 **You should see:** A list of 6 PDF files
 
-**If you don't see the files:** Go back to Step 4 and run the setup script again.
+**If you don't see the files:** Go back to Step 5 and run the setup script again.
 
 ---
 
-### STEP 6: Find Your Server's IP Address
+### STEP 7: Find Your Server's IP Address
 
 **Type this command:**
 ```powershell
@@ -138,7 +163,7 @@ In this example, the server's IP is: **192.168.1.100**
 
 ---
 
-### STEP 7: Verify Python is Installed
+### STEP 8: Verify Python is Installed
 
 **Type this command:**
 ```powershell
@@ -151,7 +176,7 @@ python --version
 
 ---
 
-### STEP 8: (Optional) Install PDF Viewer Extension
+### STEP 9: (Optional) Install PDF Viewer Extension
 
 **What to do:**
 - Press **Ctrl + Shift + X** to open Extensions
@@ -170,7 +195,7 @@ python --version
 
 ---
 
-### STEP 9: Start the Server
+### STEP 10: Start the Server
 
 **Type this command:**
 
@@ -181,7 +206,7 @@ python server.py
 **What you should see:**
 ```
 Server is listening on 0.0.0.0:65432...
-Serving files from: [YOUR PROJECT PATH]\server_files
+Serving files from: [YOUR PROJECT PATH]\server\server_files
 Waiting for connections...
 ```
 
@@ -189,7 +214,7 @@ Waiting for connections...
 
 ---
 
-### STEP 10: Keep the Server Running
+### STEP 11: Keep the Server Running
 
 **IMPORTANT:**
 - **DO NOT close this window!**
@@ -238,15 +263,16 @@ Port: 65432
 
 To download files:
 1. Clone the same Git repository
-2. Open client_gui.py in VS Code
-3. Find line 15 that says: HOST = '192.168.1.5'
-4. Change it to: HOST = '[YOUR SERVER IP ADDRESS]'
-5. Save the file
-6. Open terminal in VS Code (Ctrl + `)
-7. Run: python client_gui.py
-8. Enter subject code (e.g., 21CSC210J, 21MAB210T, etc. - case doesn't matter)
-9. Select document type (syllabus, unit1, unit2, etc.)
-10. Click "Download File"
+2. Navigate to the client folder: cd "APP Python Network Project\client"
+3. Open client_gui.py in VS Code
+4. Find line 15 that says: HOST = '192.168.1.5'
+5. Change it to: HOST = '[YOUR SERVER IP ADDRESS]'
+6. Save the file
+7. Open terminal in VS Code (Ctrl + `)
+8. Run: python client_gui.py
+9. Enter subject code (e.g., 21CSC210J, 21MAB210T, etc. - case doesn't matter)
+10. Select document type (syllabus, unit1, unit2, etc.)
+11. Click "Download File"
 ```
 
 ---
@@ -272,7 +298,7 @@ To download files:
 
 ### Problem 3: Client says "File not found"
 **What to check:**
-1. Did you run the setup script in Step 4?
+1. Did you run the setup script in Step 5?
 2. Do the folders exist? Check with: `dir server_files`
 3. Are the PDF files there? Check with: `dir server_files\21CSC210J`
 4. Did the client enter a valid subject code? Valid codes:
@@ -287,14 +313,15 @@ Copy this and check off each step as you complete it:
 ```
 ☐ Step 1: Cloned project from Git
 ☐ Step 2: Opened terminal in VS Code (Ctrl + `)
-☐ Step 3: Verified I'm in the project folder (used pwd command)
-☐ Step 4: Ran setup script (created folders and PDFs)
-☐ Step 5: Verified files exist
-☐ Step 6: Found my IP address: _______________
-☐ Step 7: Checked Python is installed
-☐ Step 8: (Optional) Installed vscode-pdf extension
-☐ Step 9: Started the server
-☐ Step 10: Server is running (don't close VS Code!)
+☐ Step 3: Navigated to server folder (cd server)
+☐ Step 4: Verified I'm in server folder (has server.py)
+☐ Step 5: Ran setup script (created folders and PDFs)
+☐ Step 6: Verified files exist
+☐ Step 7: Found my IP address: _______________
+☐ Step 8: Checked Python is installed
+☐ Step 9: (Optional) Installed vscode-pdf extension
+☐ Step 10: Started the server
+☐ Step 11: Server is running (don't close VS Code!)
 
 Server Status: _______________
 Date/Time Started: _______________
@@ -307,7 +334,7 @@ Date/Time Started: _______________
 **When you start the server:**
 ```
 Server is listening on 0.0.0.0:65432...
-Serving files from: C:\Users\YourName\Documents\APP Python Network Project\server_files
+Serving files from: C:\Users\YourName\Documents\APP Python Network Project\server\server_files
 Waiting for connections...
 ```
 (Your path will be different based on where you cloned the project)
